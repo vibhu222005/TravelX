@@ -1,0 +1,739 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>TravelX — Discover Incredible India</title>
+<meta name="description" content="TravelX — Premium curated Indian travel packages, student deals, religious tours & pilgrimages. Luxury travel redefined." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="TravelX.css">
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════ NAVBAR -->
+<header id="navbar" role="banner">
+  <div class="nav-brand">
+    <div class="nav-logo" aria-hidden="true">TX</div>
+    <span class="nav-brand-name">TravelX</span>
+  </div>
+
+  <nav aria-label="Main navigation" class="nav-links">
+    <a href="#home">Home</a>
+    <a href="#destinations">Destinations</a>
+    <a href="#packages">Packages</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <div class="nav-actions">
+    <button id="loginBtn" class="btn-ghost" onclick="openLogin()">Login</button>
+    <button id="signupBtn" class="btn-primary" onclick="openSignup()">Sign Up</button>
+    <div id="userInfo" style="display:none;" class="user-info-nav">
+      <button class="btn-ghost" onclick="showMyBookings()">My Bookings</button>
+      <span class="user-greeting">Welcome, <strong id="userName"></strong></span>
+      <button class="btn-primary" onclick="logout()">Logout</button>
+    </div>
+  </div>
+
+  <button class="hamburger" id="hamburger" aria-label="Toggle menu" onclick="toggleMobileNav()">
+    <span></span><span></span><span></span>
+  </button>
+</header>
+
+<!-- Mobile nav drawer -->
+<div id="mobileNav" class="mobile-nav" aria-hidden="true">
+  <a href="#home" onclick="closeMobileNav()">Home</a>
+  <a href="#destinations" onclick="closeMobileNav()">Destinations</a>
+  <a href="#packages" onclick="closeMobileNav()">Packages</a>
+  <a href="#contact" onclick="closeMobileNav()">Contact</a>
+  <hr class="mobile-nav-divider">
+  <button id="mobileLoginBtn" class="btn-ghost full-width" onclick="closeMobileNav();openLogin()">Login</button>
+  <button id="mobileSignupBtn" class="btn-primary full-width" onclick="closeMobileNav();openSignup()">Sign Up</button>
+  <div id="mobileUserInfo" style="display:none;" class="mobile-user-info">
+    <button class="btn-ghost full-width" onclick="closeMobileNav();showMyBookings()">My Bookings</button>
+    <button class="btn-primary full-width" onclick="logout()">Logout</button>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════ HERO -->
+<section id="home" class="hero" role="region" aria-label="Hero">
+  <div class="hero-bg" aria-hidden="true">
+    <img src="https://images.unsplash.com/photo-1477587458883-47145ed94245?auto=format&fit=crop&w=1920&q=80" alt="" class="hero-img" fetchpriority="high">
+    <div class="hero-overlay"></div>
+  </div>
+
+  <div class="hero-content">
+    <p class="hero-eyebrow" data-animate="fade-up">Premium Indian Travel Experiences</p>
+    <h1 class="hero-title" data-animate="fade-up" data-delay="100">
+      Discover<br>
+      <em>Incredible India</em>
+    </h1>
+    <p class="hero-subtitle" data-animate="fade-up" data-delay="200">
+      Curated journeys across sacred pilgrimages, pristine beaches,<br class="hero-br"> mountain escapes & cultural treasures.
+    </p>
+
+    <!-- Search bar -->
+    <div class="hero-search" data-animate="fade-up" data-delay="300" role="search">
+      <div class="search-field">
+        <label for="from" class="search-label">From</label>
+        <input id="from" type="text" placeholder="Your city" aria-label="Departure city">
+      </div>
+      <div class="search-divider" aria-hidden="true"></div>
+      <div class="search-field">
+        <label for="to" class="search-label">To</label>
+        <input id="to" type="text" placeholder="Destination" aria-label="Destination">
+      </div>
+      <div class="search-divider" aria-hidden="true"></div>
+      <div class="search-field">
+        <label for="nights" class="search-label">Duration</label>
+        <select id="nights" aria-label="Trip duration">
+          <option value="3">3 Nights</option>
+          <option value="5" selected>5 Nights</option>
+          <option value="7">7 Nights</option>
+          <option value="10">10 Nights</option>
+          <option value="14">14 Nights</option>
+        </select>
+      </div>
+      <button class="search-btn" onclick="performSearch()" aria-label="Search packages">
+        <span>Explore</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      </button>
+    </div>
+
+    <div class="hero-stats" data-animate="fade-up" data-delay="400" aria-label="Key stats">
+      <div class="hero-stat"><span class="stat-number">50+</span><span class="stat-label">Destinations</span></div>
+      <div class="hero-stat-divider" aria-hidden="true"></div>
+      <div class="hero-stat"><span class="stat-number">12K+</span><span class="stat-label">Happy Travelers</span></div>
+      <div class="hero-stat-divider" aria-hidden="true"></div>
+      <div class="hero-stat"><span class="stat-number">4.9★</span><span class="stat-label">Avg Rating</span></div>
+    </div>
+  </div>
+
+  <div class="hero-scroll-hint" aria-hidden="true">
+    <span>Scroll to explore</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════ DESTINATIONS -->
+<section id="destinations" class="section-container" aria-labelledby="dest-heading">
+  <div class="section-header" data-animate="fade-up">
+    <p class="section-eyebrow">Where to go</p>
+    <h2 id="dest-heading" class="section-title">Featured Destinations</h2>
+  </div>
+
+  <div class="filter-bar" role="group" aria-label="Filter destinations" data-animate="fade-up">
+    <button class="filter-btn active" data-filter="All" onclick="applyFilter(this)">All</button>
+    <button class="filter-btn" data-filter="India" onclick="applyFilter(this)">India Tourism</button>
+    <button class="filter-btn" data-filter="Religious" onclick="applyFilter(this)">Religious</button>
+    <button class="filter-btn" data-filter="Adventure" onclick="applyFilter(this)">Adventure</button>
+  </div>
+
+  <div class="dest-grid" id="featuredCards" data-animate="stagger">
+
+    <article class="dest-card" data-category="India">
+      <div class="dest-card-img-wrap">
+        <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=70" alt="Goa beaches" loading="lazy">
+        <div class="dest-card-overlay"></div>
+        <span class="dest-tag">Beach</span>
+      </div>
+      <div class="dest-card-body">
+        <h3 class="dest-card-title">Goa</h3>
+        <p class="dest-card-sub">Sun, Sea & Nightlife</p>
+        <div class="dest-card-footer">
+          <span class="dest-price">From ₹8,499</span>
+          <button class="btn-primary btn-sm" onclick="bookNow('Goa — Sun &amp; Sea')">Book Now</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="dest-card" data-category="India">
+      <div class="dest-card-img-wrap">
+        <img src="https://images.unsplash.com/photo-1549880338-65ddcdfd017b?auto=format&fit=crop&w=800&q=70" alt="Manali mountains" loading="lazy">
+        <div class="dest-card-overlay"></div>
+        <span class="dest-tag">Hill Station</span>
+      </div>
+      <div class="dest-card-body">
+        <h3 class="dest-card-title">Manali</h3>
+        <p class="dest-card-sub">Mountains & Snow Trek</p>
+        <div class="dest-card-footer">
+          <span class="dest-price">From ₹11,999</span>
+          <button class="btn-primary btn-sm" onclick="bookNow('Manali — Mountains &amp; Trek')">Book Now</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="dest-card" data-category="Religious">
+      <div class="dest-card-img-wrap">
+        <img src="rishikesh.jfif" alt="Rishikesh Yoga & Ganga Aarti" loading="lazy">
+        <div class="dest-card-overlay"></div>
+        <span class="dest-tag">Spiritual</span>
+      </div>
+      <div class="dest-card-body">
+        <h3 class="dest-card-title">Rishikesh</h3>
+        <p class="dest-card-sub">Yoga & Ganga Aarti</p>
+        <div class="dest-card-footer">
+          <span class="dest-price">From ₹6,499</span>
+          <button class="btn-primary btn-sm" onclick="bookNow('Rishikesh — Yoga &amp; Ganga Aarti')">Book Now</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="dest-card" data-category="Religious">
+      <div class="dest-card-img-wrap">
+        <img src="varanasi.jfif" alt="Varanasi ghats" loading="lazy">
+        <div class="dest-card-overlay"></div>
+        <span class="dest-tag">Spiritual</span>
+      </div>
+      <div class="dest-card-body">
+        <h3 class="dest-card-title">Varanasi</h3>
+        <p class="dest-card-sub">Ancient Ghats & Rituals</p>
+        <div class="dest-card-footer">
+          <span class="dest-price">From ₹7,999</span>
+          <button class="btn-primary btn-sm" onclick="bookNow('Varanasi — Ancient Ghats &amp; Rituals')">Book Now</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="dest-card" data-category="Adventure">
+      <div class="dest-card-img-wrap">
+        <img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=800&q=70" alt="Ladakh high altitude" loading="lazy">
+        <div class="dest-card-overlay"></div>
+        <span class="dest-tag">Adventure</span>
+      </div>
+      <div class="dest-card-body">
+        <h3 class="dest-card-title">Ladakh</h3>
+        <p class="dest-card-sub">High-Altitude Magic</p>
+        <div class="dest-card-footer">
+          <span class="dest-price">From ₹22,999</span>
+          <button class="btn-primary btn-sm" onclick="bookNow('Ladakh — High-Altitude Magic')">Book Now</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="dest-card" data-category="Religious">
+      <div class="dest-card-img-wrap">
+        <img src="vaishnodevi.jfif" alt="Vaishno Devi pilgrimage" loading="lazy">
+        <div class="dest-card-overlay"></div>
+        <span class="dest-tag">Pilgrimage</span>
+      </div>
+      <div class="dest-card-body">
+        <h3 class="dest-card-title">Vaishno Devi</h3>
+        <p class="dest-card-sub">Sacred Mountain Trek</p>
+        <div class="dest-card-footer">
+          <span class="dest-price">From ₹8,999</span>
+          <button class="btn-primary btn-sm" onclick="bookNow('Vaishno Devi Pilgrimage')">Book Now</button>
+        </div>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════ PACKAGES -->
+<section id="packages" class="section-container section-dark" aria-labelledby="pkg-heading">
+  <div class="section-header" data-animate="fade-up">
+    <p class="section-eyebrow">Curated for you</p>
+    <h2 id="pkg-heading" class="section-title">Travel Packages</h2>
+    <p class="section-desc">Handpicked itineraries with full support — accommodation, transfers & guided tours included.</p>
+  </div>
+
+  <div class="pkg-grid" id="packagesGrid" data-animate="stagger">
+
+    <!-- India packages -->
+    <div class="pkg-card" data-type="India" data-cat="Beach">
+      <div class="pkg-card-img-wrap">
+        <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=70" alt="5-Day Goa Exclusive" loading="lazy">
+        <div class="pkg-badge">Best Seller</div>
+      </div>
+      <div class="pkg-card-body">
+        <div class="pkg-meta-row">
+          <span class="pkg-tag">Beach</span>
+          <span class="pkg-duration">5 Days</span>
+        </div>
+        <h3 class="pkg-title">5-Day Goa Exclusive</h3>
+        <p class="pkg-desc">Flights + 4★ beachfront hotel + breakfast. Free cancellation 48 hrs.</p>
+        <div class="pkg-price-row">
+          <div>
+            <span class="pkg-price">₹12,999</span>
+            <span class="pkg-price-sub">/ person</span>
+          </div>
+          <div class="pkg-actions">
+            <button class="btn-ghost btn-sm" onclick="openRouteFor('Goa')">Route</button>
+            <button class="btn-primary btn-sm" onclick="bookNow('5-Day Goa Exclusive')">Book</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="pkg-card" data-type="India" data-cat="Hill Station">
+      <div class="pkg-card-img-wrap">
+        <img src="https://images.unsplash.com/photo-1549880338-65ddcdfd017b?auto=format&fit=crop&w=800&q=70" alt="Manali Getaway" loading="lazy">
+        <div class="pkg-badge pkg-badge-blue">Popular</div>
+      </div>
+      <div class="pkg-card-body">
+        <div class="pkg-meta-row">
+          <span class="pkg-tag">Mountains</span>
+          <span class="pkg-duration">5 Days</span>
+        </div>
+        <h3 class="pkg-title">Majestic Manali Getaway</h3>
+        <p class="pkg-desc">Hotel, guided trek, local sightseeing & cultural tours included.</p>
+        <div class="pkg-price-row">
+          <div>
+            <span class="pkg-price">₹15,999</span>
+            <span class="pkg-price-sub">/ person</span>
+          </div>
+          <div class="pkg-actions">
+            <button class="btn-ghost btn-sm" onclick="openRouteFor('Manali')">Route</button>
+            <button class="btn-primary btn-sm" onclick="bookNow('Majestic Manali — 5 Days')">Book</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Student packages -->
+    <div class="pkg-card" data-type="Student" data-cat="Cultural">
+      <div class="pkg-card-img-wrap">
+        <img src="rajasthan.jfif" alt="Rajasthan Student Pack" loading="lazy">
+        <div class="pkg-badge pkg-badge-gold">Student Deal</div>
+      </div>
+      <div class="pkg-card-body">
+        <div class="pkg-meta-row">
+          <span class="pkg-tag pkg-tag-gold">Student</span>
+          <span class="pkg-duration">5 Days</span>
+        </div>
+        <h3 class="pkg-title">Budget Rajasthan Explorer</h3>
+        <p class="pkg-desc">Group-friendly, hostel stays & local transit. Perfect for college trips.</p>
+        <div class="pkg-price-row">
+          <div>
+            <span class="pkg-price">₹9,999</span>
+            <span class="pkg-price-sub pkg-student-price">Student: ₹7,499</span>
+          </div>
+          <div class="pkg-actions">
+            <button class="btn-ghost btn-sm" onclick="applyStudentCode('Budget Rajasthan — Student Pack')">Discount</button>
+            <button class="btn-primary btn-sm" onclick="bookNow('Budget Rajasthan — Student Pack', true)">Book</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="pkg-card" data-type="Student" data-cat="Beach">
+      <div class="pkg-card-img-wrap">
+        <img src="andaman.jfif" alt="Andaman Student Retreat" loading="lazy">
+        <div class="pkg-badge pkg-badge-gold">Student Deal</div>
+      </div>
+      <div class="pkg-card-body">
+        <div class="pkg-meta-row">
+          <span class="pkg-tag pkg-tag-gold">Student</span>
+          <span class="pkg-duration">5 Days</span>
+        </div>
+        <h3 class="pkg-title">Andaman Student Retreat</h3>
+        <p class="pkg-desc">Budget-friendly island package. Shared dorm option available.</p>
+        <div class="pkg-price-row">
+          <div>
+            <span class="pkg-price">₹19,999</span>
+            <span class="pkg-price-sub pkg-student-price">Student: ₹14,999</span>
+          </div>
+          <div class="pkg-actions">
+            <button class="btn-ghost btn-sm" onclick="applyStudentCode('Andaman Student Retreat')">Discount</button>
+            <button class="btn-primary btn-sm" onclick="bookNow('Andaman Student Retreat', true)">Book</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Religious packages -->
+    <div class="pkg-card" data-type="Religious" data-cat="Pilgrimage">
+      <div class="pkg-card-img-wrap">
+        <img src="tirupati.jfif" alt="Tirupati Pilgrimage" loading="lazy">
+        <div class="pkg-badge pkg-badge-purple">Pilgrimage</div>
+      </div>
+      <div class="pkg-card-body">
+        <div class="pkg-meta-row">
+          <span class="pkg-tag pkg-tag-purple">Religious</span>
+          <span class="pkg-duration">4 Days</span>
+        </div>
+        <h3 class="pkg-title">Tirupati Darshan Package</h3>
+        <p class="pkg-desc">VIP darshan booking, accommodation & prasadam arrangements.</p>
+        <div class="pkg-price-row">
+          <div>
+            <span class="pkg-price">₹13,999</span>
+            <span class="pkg-price-sub">/ person</span>
+          </div>
+          <div class="pkg-actions">
+            <button class="btn-ghost btn-sm" onclick="openRouteFor('Tirupati')">Route</button>
+            <button class="btn-primary btn-sm" onclick="bookNow('Tirupati Darshan Package')">Book</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="pkg-card" data-type="India" data-cat="Adventure">
+      <div class="pkg-card-img-wrap">
+        <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=800&q=70" alt="Kerala Backwaters" loading="lazy">
+        <div class="pkg-badge pkg-badge-blue">Trending</div>
+      </div>
+      <div class="pkg-card-body">
+        <div class="pkg-meta-row">
+          <span class="pkg-tag">Nature</span>
+          <span class="pkg-duration">5 Days</span>
+        </div>
+        <h3 class="pkg-title">Kerala Backwaters & Trek</h3>
+        <p class="pkg-desc">Houseboat stay + light trekking + cultural tours in God's Own Country.</p>
+        <div class="pkg-price-row">
+          <div>
+            <span class="pkg-price">₹18,999</span>
+            <span class="pkg-price-sub">/ person</span>
+          </div>
+          <div class="pkg-actions">
+            <button class="btn-ghost btn-sm" onclick="openRouteFor('Alleppey Kerala')">Route</button>
+            <button class="btn-primary btn-sm" onclick="bookNow('Kerala Backwaters &amp; Trek')">Book</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════ SIDE TOOLS (Route + Callback) -->
+<section class="section-container" aria-label="Quick tools">
+  <div class="tools-grid" data-animate="stagger">
+
+    <!-- Featured deal card -->
+    <div class="tool-card featured-deal" data-animate="fade-up">
+      <div class="featured-deal-img">
+        <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=600&q=70" alt="Goa Student Special">
+        <div class="featured-deal-overlay"></div>
+        <span class="featured-deal-badge">Featured Deal</span>
+      </div>
+      <div class="featured-deal-body">
+        <p class="pkg-tag pkg-tag-gold">Student Special</p>
+        <h3 class="featured-deal-title">5-Day Goa Student Special</h3>
+        <p class="featured-deal-sub">Student price, group discounts & exclusive perks</p>
+        <div class="featured-deal-price-row">
+          <div>
+            <span class="featured-deal-price">₹9,499</span>
+            <span class="pkg-price-sub">Student Fare</span>
+          </div>
+          <div class="pkg-actions">
+            <button class="btn-ghost btn-sm" onclick="viewDetails('Goa Student Special')">Details</button>
+            <button class="btn-primary btn-sm" onclick="bookNow('Goa Student Special', true)">Book</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Route Guidance -->
+    <div class="tool-card" data-animate="fade-up">
+      <div class="tool-card-header">
+        <div class="tool-icon" aria-hidden="true">🗺️</div>
+        <div>
+          <h3 class="tool-card-title">Route Guidance</h3>
+          <p class="tool-card-sub">Get Google Maps directions instantly</p>
+        </div>
+      </div>
+      <div class="tool-form">
+        <div class="input-group">
+          <label for="routeFrom" class="input-label">Origin</label>
+          <input id="routeFrom" type="text" placeholder="Enter your city (e.g. Delhi)" class="input-field">
+        </div>
+        <div class="input-group">
+          <label for="routeTo" class="input-label">Destination</label>
+          <input id="routeTo" type="text" placeholder="Destination (e.g. Varanasi)" class="input-field">
+        </div>
+        <button class="btn-primary full-width" onclick="openRoute()">Get Directions →</button>
+      </div>
+    </div>
+
+    <!-- Quick Callback -->
+    <div class="tool-card" data-animate="fade-up">
+      <div class="tool-card-header">
+        <div class="tool-icon" aria-hidden="true">📞</div>
+        <div>
+          <h3 class="tool-card-title">Customer Connect</h3>
+          <p class="tool-card-sub">Request a callback from our team</p>
+        </div>
+      </div>
+      <div class="tool-contact-info">
+        <div class="contact-line">
+          <span class="contact-label">Hotline</span>
+          <a href="tel:+919876543210" class="contact-value">+91 98765 43210</a>
+        </div>
+        <div class="contact-line">
+          <span class="contact-label">Email</span>
+          <a href="mailto:help@travelx.india" class="contact-value">help@travelx.india</a>
+        </div>
+      </div>
+      <div class="tool-form">
+        <div class="input-group">
+          <input id="cbName" type="text" placeholder="Your name" class="input-field" aria-label="Your name for callback">
+        </div>
+        <div class="input-group">
+          <input id="cbPhone" type="tel" placeholder="+91 9xxxx xxxxx" class="input-field" aria-label="Your phone for callback">
+        </div>
+        <button class="btn-primary full-width" onclick="requestCallback()">Request Callback</button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════ REVIEWS -->
+<section class="section-container section-dark" aria-labelledby="reviews-heading">
+  <div class="section-header" data-animate="fade-up">
+    <p class="section-eyebrow">Traveler Stories</p>
+    <h2 id="reviews-heading" class="section-title">What Our Guests Say</h2>
+  </div>
+
+  <div class="reviews-grid" data-animate="stagger">
+    <div class="review-card">
+      <div class="review-stars" aria-label="5 stars">★★★★★</div>
+      <p class="review-text">"The Manali trip was absolutely flawless. Every detail was handled perfectly — from the hotel to the guided treks. Truly a premium experience."</p>
+      <div class="review-author">
+        <div class="review-avatar" aria-hidden="true">A</div>
+        <div>
+          <p class="review-name">Aarav Sharma</p>
+          <p class="review-trip">Manali Getaway, Dec 2024</p>
+        </div>
+      </div>
+    </div>
+    <div class="review-card">
+      <div class="review-stars" aria-label="5 stars">★★★★★</div>
+      <p class="review-text">"As a college student, the Rajasthan package was beyond expectations. The student discount was genuine and the group tour was super well organized!"</p>
+      <div class="review-author">
+        <div class="review-avatar" aria-hidden="true">P</div>
+        <div>
+          <p class="review-name">Priya Gupta</p>
+          <p class="review-trip">Rajasthan Student Pack, Nov 2024</p>
+        </div>
+      </div>
+    </div>
+    <div class="review-card">
+      <div class="review-stars" aria-label="5 stars">★★★★★</div>
+      <p class="review-text">"The Varanasi trip was a spiritual transformation. The Ganga Aarti arrangement by TravelX was simply breathtaking. Highly recommended for religious tours."</p>
+      <div class="review-author">
+        <div class="review-avatar" aria-hidden="true">R</div>
+        <div>
+          <p class="review-name">Ramesh Patel</p>
+          <p class="review-trip">Varanasi Pilgrimage, Oct 2024</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════ CONTACT -->
+<section id="contact" class="section-container" aria-labelledby="contact-heading">
+  <div class="section-header" data-animate="fade-up">
+    <p class="section-eyebrow">Get in touch</p>
+    <h2 id="contact-heading" class="section-title">Contact & Support</h2>
+  </div>
+
+  <div class="contact-grid" data-animate="stagger">
+    <div class="contact-form-card" data-animate="fade-up">
+      <h3 class="tool-card-title">Send us a message</h3>
+      <form id="contactForm" onsubmit="submitContact(event)" novalidate>
+        <div class="input-group">
+          <label for="contactName" class="input-label">Full Name</label>
+          <input id="contactName" type="text" required class="input-field" placeholder="Your full name">
+        </div>
+        <div class="input-group">
+          <label for="contactEmail" class="input-label">Email Address</label>
+          <input id="contactEmail" type="email" required class="input-field" placeholder="you@example.com">
+        </div>
+        <div class="input-group">
+          <label for="contactMessage" class="input-label">Message</label>
+          <textarea id="contactMessage" required class="input-field input-textarea" rows="5" placeholder="Tell us about your dream trip…"></textarea>
+        </div>
+        <button type="submit" class="btn-primary full-width">Send Message →</button>
+      </form>
+    </div>
+
+    <div class="contact-info-card" data-animate="fade-up">
+      <h3 class="tool-card-title">Support Channels</h3>
+      <div class="support-info">
+        <div class="support-item">
+          <span class="support-icon" aria-hidden="true">📞</span>
+          <div>
+            <p class="support-label">24/7 Hotline</p>
+            <a href="tel:+919876543210" class="support-value">+91 98765 43210</a>
+          </div>
+        </div>
+        <div class="support-item">
+          <span class="support-icon" aria-hidden="true">✉️</span>
+          <div>
+            <p class="support-label">Email Support</p>
+            <a href="mailto:help@travelx.india" class="support-value">help@travelx.india</a>
+          </div>
+        </div>
+        <div class="support-item">
+          <span class="support-icon" aria-hidden="true">🕐</span>
+          <div>
+            <p class="support-label">Response Time</p>
+            <p class="support-value">Within 2 hours</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="callback-section">
+        <h4 class="callback-title">Quick Callback</h4>
+        <div class="input-group">
+          <input id="cbName2" type="text" placeholder="Your name" class="input-field" aria-label="Name for callback">
+        </div>
+        <div class="input-group">
+          <input id="cbPhone2" type="tel" placeholder="Phone number" class="input-field" aria-label="Phone for callback">
+        </div>
+        <button class="btn-ghost full-width" onclick="requestCallback2()">Request Callback</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════ FOOTER -->
+<footer class="site-footer" role="contentinfo">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="nav-logo footer-logo" aria-hidden="true">TX</div>
+      <p class="footer-tagline">Premium Indian travel experiences<br>crafted for every kind of explorer.</p>
+    </div>
+
+    <div class="footer-links" role="navigation" aria-label="Footer navigation">
+      <div class="footer-col">
+        <h4 class="footer-col-title">Destinations</h4>
+        <a href="#destinations">Goa</a>
+        <a href="#destinations">Manali</a>
+        <a href="#destinations">Ladakh</a>
+        <a href="#destinations">Varanasi</a>
+      </div>
+      <div class="footer-col">
+        <h4 class="footer-col-title">Packages</h4>
+        <a href="#packages">India Tourism</a>
+        <a href="#packages">Student Deals</a>
+        <a href="#packages">Religious Tours</a>
+        <a href="#packages">Adventures</a>
+      </div>
+      <div class="footer-col">
+        <h4 class="footer-col-title">Company</h4>
+        <a href="#contact">Contact</a>
+        <a href="#contact">Support</a>
+        <a href="#home">About Us</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© TravelX 2025 — All destinations within India. Built with ♥ for portfolio.</p>
+  </div>
+</footer>
+
+<!-- ═══════════════════════════════════════════════ DISCOUNT POPUP -->
+<div id="popupWrap" class="popup-wrap" aria-live="polite">
+  <div class="discount-popup" id="discountPopup" role="dialog" aria-label="Limited time offer">
+    <button class="popup-close" onclick="dismissPopup()" aria-label="Dismiss offer">✕</button>
+    <div class="popup-img-wrap">
+      <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=200&q=60" alt="Travel offer" loading="lazy">
+    </div>
+    <div class="popup-body">
+      <p class="popup-eyebrow">Limited Offer</p>
+      <p class="popup-title">Student & 5-Day Deals</p>
+      <p class="popup-desc">Apply code <strong>TXIND2000</strong> for ₹2,000 off selected 5-day packages.</p>
+      <div class="popup-actions">
+        <button class="btn-primary btn-sm" onclick="redeemOffer()">Apply Offer</button>
+        <button class="popup-dismiss-link" onclick="dismissPopup()">Dismiss</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════ GENERIC MODAL -->
+<div id="modal" class="modal-overlay" aria-hidden="true" role="dialog">
+  <div class="modal-box" id="modalContent" role="document">
+    <!-- injected content -->
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════ LOGIN MODAL -->
+<div id="loginModal" class="modal-overlay" aria-hidden="true" role="dialog" aria-label="Login">
+  <div class="modal-box auth-box">
+    <div class="auth-header">
+      <div class="nav-logo" aria-hidden="true">TX</div>
+      <h3 class="auth-title">Welcome Back</h3>
+      <p class="auth-sub">Sign in to access your bookings</p>
+    </div>
+    <div class="auth-form">
+      <div class="input-group">
+        <label for="loginEmail" class="input-label">Email Address</label>
+        <input id="loginEmail" type="email" class="input-field" placeholder="you@example.com" autocomplete="email">
+      </div>
+      <div class="input-group">
+        <label for="loginPassword" class="input-label">Password</label>
+        <input id="loginPassword" type="password" class="input-field" placeholder="Your password" autocomplete="current-password">
+      </div>
+      <button class="btn-primary full-width" onclick="attemptLogin()">Sign In →</button>
+      <button class="btn-ghost full-width" onclick="closeLogin()">Cancel</button>
+      <p class="auth-switch">Don't have an account? <a href="#" onclick="closeLogin();openSignup()">Sign Up</a></p>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════ SIGNUP MODAL -->
+<div id="signupModal" class="modal-overlay" aria-hidden="true" role="dialog" aria-label="Sign Up">
+  <div class="modal-box auth-box">
+    <div class="auth-header">
+      <div class="nav-logo" aria-hidden="true">TX</div>
+      <h3 class="auth-title">Create Account</h3>
+      <p class="auth-sub">Join TravelX and explore India</p>
+    </div>
+    <div class="auth-form">
+      <div class="input-group">
+        <label for="signupName" class="input-label">Full Name</label>
+        <input id="signupName" type="text" class="input-field" placeholder="Your full name" autocomplete="name">
+      </div>
+      <div class="input-group">
+        <label for="signupEmail" class="input-label">Email Address</label>
+        <input id="signupEmail" type="email" class="input-field" placeholder="you@example.com" autocomplete="email">
+      </div>
+      <div class="input-group">
+        <label for="signupPassword" class="input-label">Password</label>
+        <input id="signupPassword" type="password" class="input-field" placeholder="Create a password" autocomplete="new-password">
+      </div>
+      <button class="btn-primary full-width" onclick="doSignup()">Create Account →</button>
+      <button class="btn-ghost full-width" onclick="closeSignup()">Cancel</button>
+      <p class="auth-switch">Already have an account? <a href="#" onclick="closeSignup();openLogin()">Login</a></p>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════ CHAT WIDGET -->
+<div class="chat-float" id="chatFloat" role="complementary" aria-label="Support chat">
+  <div class="chat-window" id="chatWindow" style="display:none;" aria-live="polite">
+    <div class="chat-header">
+      <div class="chat-header-info">
+        <div class="chat-avatar" aria-hidden="true">TX</div>
+        <div>
+          <p class="chat-name">TravelX Support</p>
+          <p class="chat-status">Online · Replies in minutes</p>
+        </div>
+      </div>
+      <button class="chat-close-btn" onclick="toggleChat()" aria-label="Close chat">✕</button>
+    </div>
+    <div class="chat-body" id="chatBody"></div>
+    <div class="chat-input-row">
+      <input type="text" id="chatInput" class="chat-input" placeholder="Ask about packages, deals…" aria-label="Chat message" onkeydown="if(event.key==='Enter')sendChat()">
+      <button class="chat-send-btn" onclick="sendChat()" aria-label="Send message">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+      </button>
+    </div>
+  </div>
+  <button class="chat-btn" onclick="toggleChat()" aria-label="Open support chat" title="Chat with us">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+  </button>
+</div>
+
+<!-- Toast container -->
+<div id="toastContainer" class="toast-container" aria-live="polite" role="status"></div>
+
+<script src="TravelX.js"></script>
+</body>
+</html>

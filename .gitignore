@@ -1,0 +1,19 @@
+# Dependencies
+node_modules/
+
+# Database (generated at runtime)
+backend/database.db
+
+# Environment variables
+.env
+
+# macOS
+.DS_Store
+
+# Logs
+*.log
+npm-debug.log*
+
+# Editor
+.vscode/
+.idea/
