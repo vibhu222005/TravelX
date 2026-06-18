@@ -9,6 +9,7 @@
 const qs  = s => document.querySelector(s);
 const qsa = s => Array.from(document.querySelectorAll(s));
 const LS  = localStorage;
+const API_URL= "https://travelx-y8pz.onrender.com/#"
 
 /* ─── Toast Notification System ─────────────────────────────── */
 function showToast(message, type = 'success', duration = 3500) {
@@ -68,7 +69,7 @@ function attemptLogin() {
     return;
   }
 
-  fetch('http://localhost:5000/api/login', {
+  fetch(`${API_URL}/api/login`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ email, password })
@@ -113,7 +114,7 @@ function doSignup() {
     return;
   }
 
-  fetch('http://localhost:5000/api/signup', {
+  fetch(`${API_URL}/api/signup`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ name, email, password })
@@ -168,7 +169,7 @@ function showMyBookings() {
   const token = LS.getItem('token');
   if (!token) { showToast('Please login first', 'error'); return; }
 
-  fetch("http://localhost:5000/api/my-bookings", {
+  fetch(`${API_URL}/api/my-bookings`, {
     headers: { 'Authorization': 'Bearer ' + token }
   })
   .then(r => r.json())
@@ -241,7 +242,7 @@ function confirmBooking(pkgEnc, student = false) {
   const date        = new Date().toISOString().slice(0, 10);
   const token       = LS.getItem('token');
 
-  fetch("http://localhost:5000/api/book", {
+  fetch(`${API_URL}/api/book`, {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
