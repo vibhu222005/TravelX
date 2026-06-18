@@ -9,7 +9,7 @@
 const qs  = s => document.querySelector(s);
 const qsa = s => Array.from(document.querySelectorAll(s));
 const LS  = localStorage;
-const API_URL= "https://travelx-y8pz.onrender.com/#"
+const API_URL= "https://travelx-y8pz.onrender.com"
 
 /* ─── Toast Notification System ─────────────────────────────── */
 function showToast(message, type = 'success', duration = 3500) {
